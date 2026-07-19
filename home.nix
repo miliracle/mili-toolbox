@@ -27,6 +27,10 @@ in
     enable = true;
     autosuggestion.enable = true;      # ghost text from history
     syntaxHighlighting.enable = true;  # commands turn green when valid
+    # Always prepend — Cursor/GUI apps inherit __HM_SESS_VARS_SOURCED and skip sessionPath.
+    envExtra = ''
+      export PATH="$HOME/.local/bin:$PATH"
+    '';
     initContent = ''
       bindkey '^f' autosuggest-accept
     '';
