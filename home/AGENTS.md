@@ -42,7 +42,10 @@ This file provides guidance to AI Agent when working with coding tasks.
 - Simplicity First: Make every change as simple as possible
 - No Laziness: Find root causes. No temporary fixes
 - Minimal Impact: Only touch what’s necessary
+- Standardized CLI: Use RTK for all CLI operations
 - When writing commit messages, NEVER auto-add your agent name as co-author
 - When making technical decisions, do not give much weight to development cost. Instead, prefer quality, simplicity, robustness, scalability, and long term maintainability.
 - Apply that same high standard to engineering excellence: lint, test failures, and test flakiness.
+
+@RTK.md
 

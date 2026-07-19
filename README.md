@@ -13,7 +13,7 @@ Built on [Nix](https://determinate.systems/) + [nix-darwin](https://github.com/n
 | Terminal | WezTerm | `home/.config/wezterm/` |
 | Editor | Neovim | `home/.config/nvim/` |
 | Shell | Zsh + Starship | `home.nix` |
-| AI tools | Claude Code, Codex, opencode | `home/.claude/`, `home/AGENTS.md` |
+| AI tools | Claude Code, Codex, opencode, RTK | `home/.claude/`, `home/AGENTS.md`, `home/.cursor/` |
 | Extras | herdr | `home/.config/herdr/` |
 
 ### System defaults (configuration.nix)
@@ -23,6 +23,9 @@ Built on [Nix](https://determinate.systems/) + [nix-darwin](https://github.com/n
 
 ### CLI packages (home.nix)
 `ripgrep` · `fd` · `fzf` · `jq` · `lazygit` · `neovim` · Hack Nerd Font
+
+### Homebrew brews (configuration.nix)
+`herdr` · `rtk` (Rust Token Killer — token-saving CLI proxy for AI agents)
 
 ### Shell (Zsh)
 - Autosuggestions (`^f` to accept) and syntax highlighting
@@ -47,6 +50,17 @@ Rose Pine Moon theme, JetBrains Mono 14pt, 80% background opacity, no tab bar wh
 
 ### Claude Code statusline
 `home/.claude/statusline-command.sh` shows the active model, context window usage, and 5-hour rate limit in the Claude Code TUI status bar.
+
+### RTK (Rust Token Killer)
+[RTK](https://github.com/rtk-ai/rtk) compresses shell output before it reaches AI agents (60–90% token savings). Installed via Homebrew (`brew install rtk`), with hooks wired for:
+
+| Agent | Integration |
+|---|---|
+| Claude Code | PreToolUse hook in `home/.claude/settings.json` |
+| Cursor | `preToolUse` hook in `home/.cursor/hooks.json` |
+| Codex / opencode | `@RTK.md` in `home/AGENTS.md` + opencode plugin |
+
+After first install, restart Claude Code and Cursor. Verify with `rtk gain`.
 
 ## Bootstrap (fresh Mac)
 
@@ -84,12 +98,17 @@ Edit any file in the repo, then run `rebuild.sh`. It re-symlinks `~/.dotfiles` a
 └── home/               # dotfiles symlinked into ~ by home-manager
     ├── AGENTS.md           # AI agent instructions (Claude, Codex, opencode)
     ├── .claude/
-    │   ├── settings.json       # Claude Code TUI settings
+    │   ├── settings.json       # Claude Code TUI settings + RTK hook
+    │   ├── RTK.md              # RTK meta commands (referenced by agents)
     │   └── statusline-command.sh
+    ├── .cursor/
+    │   └── hooks.json          # Cursor RTK shell hook
     └── .config/
         ├── nvim/               # Neovim config (lazy.nvim)
         ├── wezterm/            # WezTerm config
-        └── herdr/              # herdr config
+        ├── herdr/              # herdr config
+        └── opencode/
+            └── plugins/rtk.ts  # opencode RTK plugin
 ```
 
 ## Credits

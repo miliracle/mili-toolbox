@@ -35,7 +35,10 @@
     onActivation.autoUpdate = true;
     onActivation.extraFlags = [ "--force" ];
     brews = [
+      "gh"
       "herdr"
+      "rtk"
+      "cursor-cli"
     ];
     casks = [
       "wezterm"

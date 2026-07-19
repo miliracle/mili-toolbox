@@ -69,9 +69,15 @@ in
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/settings.json";
   home.file.".claude/statusline-command.sh".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/statusline-command.sh";
+  home.file.".claude/RTK.md".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/RTK.md";
 
   home.file.".claude/CLAUDE.md".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.claude/CLAUDE.md";
+  home.file.".cursor/hooks.json".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.cursor/hooks.json";
+  home.file.".config/opencode/plugins/rtk.ts".source =
+    config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/.config/opencode/plugins/rtk.ts";
   home.file.".codex/AGENTS.md".source =
     config.lib.file.mkOutOfStoreSymlink "${dotfiles}/home/AGENTS.md";
   home.file.".config/opencode/AGENTS.md".source =
