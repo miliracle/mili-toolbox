@@ -38,11 +38,11 @@
       "gh"
       "herdr"
       "rtk"
-      "cursor-cli"
     ];
     casks = [
       "wezterm"
       "claude-code"
+      "cursor-cli"
     ];
   };
 }
