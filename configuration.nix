@@ -34,14 +34,17 @@
     onActivation.cleanup = "zap";  # remove anything not listed here
     onActivation.autoUpdate = true;
     onActivation.extraFlags = [ "--force" ];
+    taps = [
+      "yvgude/lean-ctx"
+    ];
     brews = [
       "gh"
       "herdr"
       "rtk"
+      "yvgude/lean-ctx/lean-ctx"
     ];
     casks = [
       "wezterm"
-      "claude-code"
     ];
   };
 }

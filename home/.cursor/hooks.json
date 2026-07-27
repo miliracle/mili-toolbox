@@ -1,11 +1,29 @@
 {
-  "version": 1,
   "hooks": {
+    "preCompact": [
+      {
+        "command": "/opt/homebrew/bin/lean-ctx hook observe"
+      }
+    ],
     "preToolUse": [
       {
-        "matcher": "Shell",
-        "command": "rtk hook cursor"
+        "command": "/opt/homebrew/bin/lean-ctx hook rewrite",
+        "matcher": "Shell"
+      },
+      {
+        "command": "/opt/homebrew/bin/lean-ctx hook deny",
+        "matcher": "Grep|Glob"
+      },
+      {
+        "command": "/opt/homebrew/bin/lean-ctx hook redirect",
+        "matcher": "Read"
+      }
+    ],
+    "sessionStart": [
+      {
+        "command": "/opt/homebrew/bin/lean-ctx hook observe"
       }
     ]
-  }
+  },
+  "version": 1
 }
