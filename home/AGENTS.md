@@ -50,10 +50,27 @@ This file provides guidance to AI Agent when working with coding tasks.
 @RTK.md
 
 <!-- lean-ctx-rules -->
-<!-- version: 8 -->
+<!-- version: 13 -->
 
-lean-ctx shadow mode: native file/search/shell calls auto-route to ctx_* — no tool-mapping needed.
-Exclusive tools (no native trigger): ctx_compose (understand code, call first), ctx_search(action=symbol) (exact symbol), ctx_search(action=semantic) (by meaning), ctx_callgraph (callers), ctx_knowledge / ctx_session (memory).
+lean-ctx routing — the host's built-in tools map to:
+• Read/cat -> ctx_read(path, mode)
+• Grep -> ctx_search(pattern, path)
+• Shell/bash -> ctx_shell(command)
+• Glob/find -> ctx_glob(pattern)
+• ls/find -> ctx_tree(path, depth)
+This covers built-in file/search/shell tools only; other MCP servers keep their own jobs.
+
+By task:
+• Unfamiliar code -> ctx_compose (search + read + symbols in one call)
+• Read -> ctx_read(mode=signatures|map|full)
+• Symbol -> ctx_search(action=symbol); meaning -> ctx_search(action=semantic)
+• Callers/impact -> ctx_callgraph; memory -> ctx_session
+
+RECOVER: compression is reversible — read the shown path (no MCP) or ctx_read(raw=true), never re-read line-by-line.
+
+ROOTS: ctx_* read ~ projects, write the active one; ~/.ssh etc. closed. Use native Read for out-of-root; `lean-ctx doctor` shows effective roots.
+
+Other tools: ctx_call(tool=<name>).
 <!-- lean-ctx-compression -->
 OUTPUT STYLE: concise
 - Bullet points over paragraphs
